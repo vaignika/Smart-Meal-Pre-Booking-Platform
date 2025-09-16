@@ -1,0 +1,106 @@
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(rgba(255,255,25,0.5),rgba(255,255,255,0.5)),
+    url('Screenshot.png');
+
+background-size: cover;
+background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:100vh;
+    margin:0;
+    /* font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items:*/
+}
+.container
+{
+    width:600px;
+    padding: 20px;
+    background-color:
+    #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    text-align: center;
+    margin-top:130px;
+}
+#header h1{
+    color: darkblue;
+    margin-top: 50px;
+  /* color:#333333; */
+  /* margin:0; */
+
+padding-bottom: -5px;
+font-size:2em;
+    /* color:#333333;
+    margin:0;
+    padding-bottom: 15px;
+    font-size: 2em; */
+    border-bottom: 2px solid #e0e0e0;
+}
+.section{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    color: #333333;
+    margin: 20px 0;
+}
+.c1 .togglebutton{
+    /* margin-top: 100px; */
+    font-size: 1.5em;
+    padding: 8px 15px;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 50%;
+    cursor:pointer;
+    transition: background-color 0.3s ease;
+}
+.c11{
+    padding-left:15px;
+    box-sizing:border-box;
+}
+.c111{
+    padding-left:15px;
+    box-sizing:border-box;
+}
+.c1111{
+    padding-left:15px;
+    box-sizing:border-box;
+}
+.c2{
+    font-weight:bold;
+    font-size:1.2em;
+    color:#333333;
+    margin-left:10px;
+}
+.content{
+    display:none;
+    font-size:1em;
+    color: #333333;
+    margin-top: 20px;
+}
+.content{
+    position:relative;
+    margin-top:10px;
+}
+.open-form-button{
+    width:100%;
+    padding:10px;
+    background-color: rgbz(116,116,251);
+    color:#fff;
+    border:none;
+    border-radius:spx;
+    font-size:16px;
+    cursor:pointer;
+    transition:background-color 0.3s ease;
+}
+.open-form-button:hover{
+    background-color:#45a049;
+}

@@ -1,0 +1,113 @@
+<Doctype html>
+    <html lang="en"
+    <head>
+        <meta charset="UTF-8";
+    <meta name "viewport" contants="width=device-width,initial-scale=1.0">
+    <title>Review Order Details</title>
+    <style>
+        body{
+        background: linear-gradient(rgba(255,255,255,0.5),rgba(255,255,255,0.5)),
+                         url('scrrenshot.png');
+            background-size:cover;
+            background-position:center;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:o;
+        }
+        .container{
+            width:600px;
+            padding:20px;
+            background-color:#fff;
+            box-shadow:0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            text-align:center;
+            margin-top:130px;
+        }
+        #header{
+            color:darblue;
+            margin:0;
+            padding-bottom:-5px;
+            font-size:2em;
+            border-bottom:2px solid #e0e0e0;
+        }
+        table {width:100%;border-collapse:collapse;margin-top:20px;}
+        th,td{padding:10px;text-align:left;border:1px solid #ddd;}
+        th{background-color:#f2f2f2;}
+        button[type = "submit"]{
+            width:100%;
+            padding:10px;
+            background-color:rgba(116,116,251);
+            color:#fff;
+            border:none;
+            border-radius:5px;
+            font-size: 16px;
+            cursor:pointer;
+            transition:background-color 0.3s ease;
+        }
+        button[type="submit"]:hover{
+            background-color:#45a049;
+        }
+    </style>
+    <script src =https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.mim.js></script>
+    </head>
+    <body>
+        <div class="container";
+        <div id="header" style="text-align:center;"><h1>GRAB YOUR MEAL</h1></div>
+        <div></div>
+    <center>
+        <h1>Review Your Order</h1>
+        <table id="bookingTable">
+            <thead>
+                <tr>
+                    <th>Meal Type</th>
+                    <th>Item</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+    </table>
+    <h3>Your QR Code:</h3>
+    <div id="qrcode"></div>
+    <br>
+    <button type="submit" onclick="confirmOrder()">Confirm Order</button>
+    <script>
+        const bookings=JSON.parse(localStorage.getItem("excelData"))||[];
+        if(bookings.length>0){
+            const lastBooking=bookings[bookings.length-1];
+            const tableBody=document.getElementById("bookingTable").getElementsByTagName("tbody")[0];
+            const row=document.createElement("tr");
+            lastBooking.forEach(data=>{
+                const cell=document.createElement("td");
+                cell.textContent=data;
+                row.appendChild(cell);
+            });
+            tableBody.appendChild(row);
+
+            const qrCodeData=`Booking :${lastBooking.join(",")},Time:${new Date().toLocaleDateString()}`;
+            new QRCode(document.getElementById("qrcode"),{text:qrCodeData,width:128,height:128});
+            
+        }
+        else{
+            document.getElementById("bookingTable").innerHTML="<p> No bookings to display.</p>";
+
+        }
+        function confirmOrder(){
+            let orderId=localStorage.getItem("orderId");
+            if(!orderId){
+                orderId=1;
+            }
+            else{
+                orderId=parseInt(orderId)+1;
+            }
+            localStorage.setItem("orderId",orderId);
+            alert("your order has been confirmed\n your Order ID is:"+orderId);
+            window.location.href='confirmation.html';
+
+        }
+    </script>
+    </body>
+    </html>

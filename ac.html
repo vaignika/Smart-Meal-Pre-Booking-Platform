@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTf-8">
+        <meta name="viewport" content="width=devide-width,initial-scae=1.0">
+        <title>Account Details</title>
+       <style>
+        body
+        {
+            background: linear-gradient(rgba(255,255,255,0.5),rgba(255,255,255,0.5)),
+                     url('screenshot.png');
+            background-size: cover;
+        background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+         }
+         form
+         {
+            border:5px solid darkblue;
+            padding:20px;
+            border-radius:10px;
+            width:300px;
+            justify-content: center;
+            margin-left: 120px;
+         }
+         label
+         {
+            font-weight: bold;
+            display:inline-block;
+         }
+         input[type="submit"]
+         {
+            width:100%;
+         padding:10px;
+         background-color:rgba(116,116,251);
+         color:#ffff;
+         border:none;
+         border-radius: 5px;
+         font-size:16px;
+         cursor:pointer;
+         transition: background-color 0.3s ease;
+        }
+        .container{
+            width: 600px;
+            padding:20px;
+            background-color: #ffff;
+            box-shadow:0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            text-align:center;
+            margin-top:130px;
+        }
+        #header{
+            color:darkblue;
+            margin:0;
+            padding-bottom: -5px;
+            font-size:2em;
+        }
+          </style>
+          <script src ="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js" onload="console.log('sheet JS loaded')"></script>
+          </head>
+          <body>
+            <div class="container">
+            <div id="header"><h1>GRAB THE MEAL<h1>
+            </div> 
+            <form action="/submit" method="POST">
+            <label for="id">Building</label><br>
+            <select id="dropdown">
+                <option value="">--Choose an option--</option>
+                <option value="Option 1">Building-2A-1st Floor</option>
+                <option value="Option 2">Building-2A-4th Floor</option>
+                <option value="Option 3">Building-28-6th Floor</option>
+                <option value="Option 4">Building-28-2nd Floor</option>
+                <option value="Option 5">Building-5A-7th Floor</option>
+                <option value="Option 6">Building-5A-1st Floor</option>
+                <option value="Option 7">Building-58-5th Floor</option>
+                <option value="Option 8">Building-5B-2nd Floor</option>
+            </select><br><br>
+                <label for="meal">Choose Your Meal:</label><br>
+                <select id="meal" onchange="updateItems()">
+                    <option value="">--Choose an option--</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="snacks">Snacks</option>
+                </select><br><br>
+                <label for="item">Choose Your Item: </label><br>
+                <select id="item"><option value="">--select item--</option></select><br><br>
+
+                <label for="time">Choose Your Time: </label><br>
+                <select id="time"><option value="">--select Time--</option></select><br><br>
+                <script>
+                    const mealOptions={
+                        breakfast:{items: ["Dosa", "Idly", "Vada", "Upma", "Paratha", "Puri", "Karam Dosa", "Karam Masala Dosa", "Boiled"],times:["8.00-9.00"]},
+                        lunch:{items: ["Plain Rice ", "Lemon Rice", "Chapathi", "Curd Rice", "Sambhar Rice", "Aloo Fry", "Thot"],times:["8.00-9.00"]},
+                        snacks: {items: ["Samosa", "Mirchi Bajji", "Corn Chat", "Beetroot Kabab", "Pani Puri", "Sev Puri"], times: ["8.00-9.00"]},
+                    };
+                    function updateItems(){
+                        const mealSelect=document.getElementById("meal");
+                        const itemSelect=document.getElementById("item");
+                        const timeSelect=document.getElementById("time");
+
+                        itemSelect.innerHTML='<option value="">--Select Item--</option>';
+                        itemSelect.innerHTML='<option value="">--Select Time--</option>';
+
+                        const selectedMeal=mealSelect.value;
+                        const options=mealOptions[selectedMeal]||{items: [],time: []};
+
+                        options.items.forEach(item=>{
+                            const option=document.createElement("option");
+                            option.value=item.toLowerCase();
+                            option.textContent=item;
+                            itemSelect.appendChild(option);
+                        });
+                        options.times.forEach(time=>{
+                            const option=document.createElement("option");
+                            option.value=time;
+                            option.textContent=time;
+                            timeSelect.appendChild(option);
+                        });
+                    } 
+                    function submitSelection(){
+                        const SelectedMeal=document.getElementById("meal").value;
+                        const SelectedItem=document.getElementById("item").value;
+
+                        if(selectedMeal && selectedItem){
+                            fetch('/save_selection',{
+                                method:'POST',
+                                headers:{'content-Type':'application/json'},
+                                body:JSON.stringify({meal:selectedMeal,item:selectedItem})
+
+                            })
+                            .then(response => response.json())
+                            .then(date => alert(data.message))
+                            .catch(error => console.error('Error:',error));
+                        }
+                        else{
+                            alert("please select both meal and item.")
+
+                        }
+                    }
+                    
+                </script>
+                <input type="submit" value="Book" onclick="redirectToreview();return false;">
+                <script>
+                    function redirectToreview()
+                    {
+                        window.location.href="review.html";
+                        bookMeal();
+                    }
+                    let bookings=JSON.parse(localStorage.getItem("excelData"))||[];
+                    function bookMeal(){
+                        const selectedMeal=document.getElementById("meal").value;
+                        const selectedItem=document.getElementById("item").value;
+                        const selectedTime=document.getElementById("time").value;
+                        if (!selectedMeal || !selectedItem || !selectedTime){
+                            alert("please select all options");
+                            return;
+                        }
+                        bookings.push([selectedMeal, selectedItem, selectedTime]);
+                        localStorage.setItem("excelData", JSON.stringify(bookings));
+                        const ws=XLSX.utils.aoa_to_sheet([["Meal type", "Item", "Time"], ...bookings]);
+                        const wb=XLSX.utils.book_new();
+                        XLSX.utils.book_append_sheet(wb, ws, "Booking");
+                        XLSX.writeFile(wb, "MealBooking.xlsx");
+                    }
+                </script>
+            </form>
+            </div>
+        </body>
+</html>
